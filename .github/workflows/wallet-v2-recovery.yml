@@ -16,7 +16,15 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: android-actions/setup-android@v3
+      - name: Verify Android SDK
+        shell: bash
+        run: |
+          echo "Checking Android SDK"
+          echo "$ANDROID_HOME"
+          java -version
+          sdkmanager --version
+          sdkmanager --list_installed
+
       - name: Install Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
       - name: Restore complete V2 source and prepare build
